@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Built For Ana Michelle | AG Consulting x Astra</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --black: #000000;
+    --surface: #0A0A0F;
+    --surface-2: #11111A;
+    --gold-a: #D4A84B;
+    --gold-b: #B8922E;
+    --gold-flat: #C9973A;
+    --white: #FFFFFF;
+    --muted: #9A9AA8;
+    --border: rgba(255,255,255,0.10);
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Inter', 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  .gold-text {
+    background: linear-gradient(120deg, var(--gold-a), var(--gold-b));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(0,0,0,0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 16px 22px; max-width: 1080px; margin: 0 auto; }
+  .logo { font-weight: 800; font-size: 1.25rem; letter-spacing: 0.5px; }
+  .logo .ag { background: linear-gradient(120deg, var(--gold-a), var(--gold-b)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .logo .cons { color: var(--white); font-weight: 800; font-size: 0.78rem; letter-spacing: 2.5px; margin-left: 6px; }
+  .nav-cta { font-size: 0.85rem; font-weight: 700; color: var(--black); background: linear-gradient(120deg, var(--gold-a), var(--gold-b)); padding: 9px 18px; border-radius: 40px; text-decoration: none; white-space: nowrap; }
+
+  /* HERO */
+  header.hero {
+    position: relative;
+    padding: 90px 0 70px;
+    text-align: center;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(201,151,58,0.16), transparent 55%),
+      var(--black);
+    border-bottom: 1px solid var(--border);
+  }
+  .badge {
+    display: inline-block;
+    font-size: 0.74rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold-flat);
+    border: 1px solid rgba(201,151,58,0.4);
+    border-radius: 40px;
+    padding: 8px 18px;
+    margin-bottom: 26px;
+    background: rgba(201,151,58,0.06);
+  }
+  .hero h1 { font-size: clamp(2.1rem, 6vw, 3.6rem); font-weight: 800; line-height: 1.08; letter-spacing: -1px; margin-bottom: 22px; }
+  .brand-row { display: flex; align-items: center; justify-content: center; gap: 18px; margin-bottom: 26px; flex-wrap: wrap; }
+  .brand-chip { font-weight: 800; font-size: 1.15rem; letter-spacing: 1px; padding: 10px 22px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); }
+  .brand-x { color: var(--muted); font-size: 1.4rem; font-weight: 300; }
+  .hero p.sub { font-size: clamp(1rem, 2.4vw, 1.2rem); color: var(--muted); max-width: 640px; margin: 0 auto; }
+
+  /* STATS */
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 44px 0; }
+  .stat { text-align: center; padding: 26px 12px; border-radius: 16px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); backdrop-filter: blur(8px); }
+  .stat .num { font-size: clamp(1.8rem, 5vw, 2.6rem); font-weight: 800; }
+  .stat .lbl { font-size: 0.82rem; color: var(--muted); margin-top: 6px; letter-spacing: 0.4px; }
+
+  /* SECTION TITLES */
+  .section { padding: 50px 0 10px; }
+  .eyebrow { font-size: 0.76rem; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold-flat); margin-bottom: 12px; }
+  .section h2 { font-size: clamp(1.6rem, 4.5vw, 2.4rem); font-weight: 800; letter-spacing: -0.5px; margin-bottom: 10px; }
+  .section .lede { color: var(--muted); max-width: 680px; margin-bottom: 30px; }
+
+  /* ACCORDION */
+  .acc { border: 1px solid var(--border); border-radius: 16px; background: rgba(255,255,255,0.025); backdrop-filter: blur(10px); margin-bottom: 14px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.35); }
+  .acc-head { display: flex; align-items: center; gap: 16px; padding: 22px 24px; cursor: pointer; user-select: none; }
+  .acc-num { flex-shrink: 0; width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; font-weight: 800; font-size: 0.95rem; color: var(--black); background: linear-gradient(120deg, var(--gold-a), var(--gold-b)); }
+  .acc-title { flex: 1; font-size: 1.08rem; font-weight: 700; }
+  .acc-tag { font-size: 0.68rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--gold-flat); border: 1px solid rgba(201,151,58,0.35); border-radius: 30px; padding: 4px 11px; white-space: nowrap; }
+  .acc-arrow { flex-shrink: 0; color: var(--gold-flat); transition: transform 0.35s ease; font-size: 1.2rem; }
+  .acc.open .acc-arrow { transform: rotate(180deg); }
+  .acc-body { max-height: 0; overflow: hidden; transition: max-height 0.45s ease; }
+  .acc-body-inner { padding: 4px 24px 26px; color: #D7D7E0; }
+  .acc-body-inner p { margin-bottom: 12px; }
+  .acc-body-inner h4 { color: var(--white); font-weight: 800; margin: 18px 0 8px; font-size: 1rem; }
+  .acc-body-inner ul { list-style: none; margin: 8px 0 12px; }
+  .acc-body-inner li { padding-left: 22px; position: relative; margin-bottom: 9px; }
+  .acc-body-inner li::before { content: ""; position: absolute; left: 0; top: 10px; width: 7px; height: 7px; border-radius: 2px; background: linear-gradient(120deg, var(--gold-a), var(--gold-b)); }
+  .mini-card { border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin-bottom: 12px; background: rgba(255,255,255,0.02); }
+  .mini-card .mc-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold-flat); margin-bottom: 7px; }
+  .mini-card .mc-name { font-weight: 800; color: var(--white); margin-bottom: 5px; }
+  .mini-card .mc-head { font-style: italic; color: #EDEDF2; }
+  .cta-line { font-weight: 700; color: var(--gold-flat); margin-top: 8px; }
+  .inline-btn { display: inline-block; margin-top: 14px; font-weight: 700; font-size: 0.92rem; color: var(--black); background: linear-gradient(120deg, var(--gold-a), var(--gold-b)); padding: 12px 24px; border-radius: 40px; text-decoration: none; }
+  .note { font-size: 0.85rem; color: var(--muted); border-left: 2px solid rgba(201,151,58,0.5); padding-left: 14px; margin-top: 14px; font-style: italic; }
+
+  /* PROCESS */
+  .proc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 8px; }
+  .proc { padding: 26px 22px; border-radius: 16px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); backdrop-filter: blur(8px); }
+  .proc .pn { font-size: 0.78rem; font-weight: 800; letter-spacing: 1px; color: var(--gold-flat); margin-bottom: 12px; }
+  .proc h3 { font-size: 1.05rem; font-weight: 800; margin-bottom: 8px; }
+  .proc p { font-size: 0.92rem; color: var(--muted); }
+
+  /* CTA */
+  .cta-final { margin: 70px 0 40px; text-align: center; padding: 56px 30px; border-radius: 24px; background: radial-gradient(circle at 50% 0%, rgba(201,151,58,0.14), transparent 60%), var(--surface); border: 1px solid var(--border); }
+  .cta-final h2 { font-size: clamp(1.8rem, 5vw, 2.8rem); font-weight: 800; margin-bottom: 18px; letter-spacing: -0.5px; }
+  .cta-final p { color: var(--muted); max-width: 560px; margin: 0 auto 30px; font-size: 1.05rem; }
+  .big-btn { display: inline-block; font-weight: 800; font-size: 1.05rem; color: var(--black); background: linear-gradient(120deg, var(--gold-a), var(--gold-b)); padding: 17px 40px; border-radius: 50px; text-decoration: none; box-shadow: 0 14px 40px rgba(201,151,58,0.3); transition: transform 0.2s ease; }
+  .big-btn:hover { transform: translateY(-2px); }
+
+  footer { text-align: center; padding: 40px 0 56px; color: var(--muted); font-size: 0.82rem; border-top: 1px solid var(--border); }
+  footer .logo { font-size: 1rem; display: inline-block; margin-bottom: 8px; }
+
+  /* REVEAL */
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 560px) {
+    .stats { grid-template-columns: 1fr; }
+    .acc-head { padding: 18px 16px; gap: 12px; }
+    .acc-tag { display: none; }
+    .acc-body-inner { padding: 4px 16px 22px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo"><span class="ag">AG</span><span class="cons">CONSULTING</span></div>
+    <a class="nav-cta" href="https://calendly.com/ag-copy/call-with-andrei">Book a Call</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="badge reveal">Built Exclusively For Ana Michelle</span>
+    <div class="brand-row reveal">
+      <span class="brand-chip"><span class="gold-text">AG</span> CONSULTING</span>
+      <span class="brand-x">x</span>
+      <span class="brand-chip gold-text">ASTRA</span>
+    </div>
+    <h1 class="reveal">A complete high-ticket offer and<br>marketing package, built for <span class="gold-text">your business</span>.</h1>
+    <p class="sub reveal">A complete high-ticket offer and marketing package created specifically for your business. Everything below was researched, written, and built for you.</p>
+  </div>
+</header>
+
+<section class="wrap">
+  <div class="stats">
+    <div class="stat reveal"><div class="num"><span class="gold-text" data-count="5" data-suffix="+">0</span></div><div class="lbl">Hours of Research</div></div>
+    <div class="stat reveal"><div class="num"><span class="gold-text" data-count="7" data-suffix="">0</span></div><div class="lbl">Custom Deliverables</div></div>
+    <div class="stat reveal"><div class="num"><span class="gold-text" data-count="2" data-suffix="">0</span></div><div class="lbl">Live Pages</div></div>
+  </div>
+</section>
+
+<section class="section wrap">
+  <div class="eyebrow reveal">The Work</div>
+  <h2 class="reveal">Seven deliverables, built for Astra</h2>
+  <p class="lede reveal">Tap any section to expand. This is the actual strategy, offer, and copy we created for you, not a generic template.</p>
+
+  <!-- 1 RESEARCH -->
+  <div class="acc reveal">
+    <div class="acc-head">
+      <div class="acc-num">1</div>
+      <div class="acc-title">Research Snapshot</div>
+      <div class="acc-tag">Strategy</div>
+      <div class="acc-arrow">&#9662;</div>
+    </div>
+    <div class="acc-body"><div class="acc-body-inner">
+      <p><strong>Core finding:</strong> the @astragalll account (Astra Aesthetics Co, around 5,700 followers) is running eight different identities at once: cigar brand, credit consultant, model, esthetician, makeup artist, entrepreneur, security operations, and SBA funding.</p>
+      <p>There is no single focus, no clear offer, and no funnel. That is exactly why a 5,700-follower audience is not converting. When people land on the profile, they cannot tell what you do or what to buy.</p>
+      <p>The biggest lever is to pick ONE lane and build a real offer and funnel around it. The strongest lane: <strong>Credit Consultant plus SBA funding</strong>, packaged as business credit and funding consulting for entrepreneurs. It is a high-value problem, and the buyers actually pay.</p>
+      <h4>Three gaps holding the account back</h4>
+      <ul>
+        <li>No focus or positioning. Eight identities mean zero clarity.</li>
+        <li>No productized offer. Nothing concrete for the audience to buy.</li>
+        <li>No funnel. No landing page, no application, no VSL, no email nurture.</li>
+      </ul>
+    </div></div>
+  </div>
+
+  <!-- 2 OFFER -->
+  <div class="acc reveal">
+    <div class="acc-head">
+      <div class="acc-num">2</div>
+      <div class="acc-title">The High-Ticket Offer: The Funded Founder</div>
+      <div class="acc-tag">Offer</div>
+      <div class="acc-arrow">&#9662;</div>
+    </div>
+    <div class="acc-body"><div class="acc-body-inner">
+      <p><strong>The Funded Founder</strong> is a done-with-you business credit and funding consulting program for entrepreneurs who keep getting blocked by credit, or do not know how to get approved in the first place.</p>
+      <p><strong>The promise:</strong> go from credit-blocked to lender-ready.</p>
+      <h4>The Mechanism: The Funded Founder System</h4>
+      <ul>
+        <li><strong>Fix and Build Credit:</strong> clean up what is dragging you down and build the credit profile lenders look for.</li>
+        <li><strong>Get Lender-Ready:</strong> structure your business and documents so you stop getting auto-declined.</li>
+        <li><strong>Secure the Funding:</strong> pursue SBA loans and business lines of credit the right way.</li>
+      </ul>
+      <p>It is productized directly from Ana's own credit-consulting and SBA expertise, turned into a repeatable system instead of one-off help.</p>
+      <h4>The Stack</h4>
+      <ul>
+        <li>Done-with-you consulting alongside you, not generic coaching</li>
+        <li>The Funded Founder System (the full step-by-step process)</li>
+        <li>Templates and checklists for credit and applications</li>
+        <li>Application and document review before you submit</li>
+        <li>A community of other founders going through it</li>
+      </ul>
+      <p>Application-based and premium, so you work with serious people only.</p>
+      <p class="note">Framed around process and becoming fundable. Never guaranteed approval or guaranteed amounts.</p>
+    </div></div>
+  </div>
+
+  <!-- 3 ANGLES -->
+  <div class="acc reveal">
+    <div class="acc-head">
+      <div class="acc-num">3</div>
+      <div class="acc-title">Campaign Angles</div>
+      <div class="acc-tag">5 Angles</div>
+      <div class="acc-arrow">&#9662;</div>
+    </div>
+    <div class="acc-body"><div class="acc-body-inner">
+      <div class="mini-card"><div class="mc-name">1. Credit-Blocked to Lender-Ready</div><div class="mc-head">"You don't have a business idea problem. You have a credit and funding problem."</div></div>
+      <div class="mini-card"><div class="mc-name">2. Pick One Lane</div><div class="mc-head">"Stop trying to fund a dream on a credit score nobody approves."</div></div>
+      <div class="mini-card"><div class="mc-name">3. Get Funded the Right Way</div><div class="mc-head">"Most people get auto-declined before a human ever sees their application. Here's why."</div></div>
+      <div class="mini-card"><div class="mc-name">4. From Consultant to Program</div><div class="mc-head">"I've helped people fix credit and get funded one by one. Now I built the full system."</div></div>
+      <div class="mini-card"><div class="mc-name">5. Build Business Credit</div><div class="mc-head">"Your personal credit isn't your business credit. Most founders never build the second one."</div></div>
+    </div></div>
+  </div>
+
+  <!-- 4 AD SCRIPTS -->
+  <div class="acc reveal">
+    <div class="acc-head">
+      <div class="acc-num">4</div>
+      <div class="acc-title">Ad Script Concepts</div>
+      <div class="acc-tag">3 Scripts</div>
+      <div class="acc-arrow">&#9662;</div>
+    </div>
+    <div class="acc-body"><div class="acc-body-inner">
+      <div class="mini-card">
+        <div class="mc-label">Direct Response</div>
+        <div class="mc-head">"If you want to start or scale a business but your credit keeps getting you declined, this is for you."</div>
+        <p>The reason you keep hitting walls is not your idea. It is that lenders never see a fundable profile when they look at you. The Funded Founder System fixes that in order: credit first, lender-readiness second, funding third.</p>
+        <div class="cta-line">Apply now to see if you're a fit.</div>
+      </div>
+      <div class="mini-card">
+        <div class="mc-label">Proof-Led</div>
+        <div class="mc-head">"I've helped people go from declined to funded by fixing one thing first."</div>
+        <p>Before they touched a single application, we rebuilt the credit profile lenders actually score. Then we got them structured and lender-ready so they stopped getting auto-rejected. That order is the whole game.</p>
+        <div class="cta-line">Want the same process? Apply to work with me.</div>
+      </div>
+      <div class="mini-card">
+        <div class="mc-label">Value-First</div>
+        <div class="mc-head">"Your personal credit and your business credit are two different things. Most founders only have one. Here's why that matters."</div>
+        <p>When you fund everything on personal credit, one business expense can sink your score and your approvals. Building separate business credit is what lets you borrow without putting your name on the line every time. Most people never set it up.</p>
+        <div class="cta-line">I'll show you how inside the program. Apply here.</div>
+      </div>
+      <p class="note">No guaranteed-amount claims. Every script frames around the process and becoming fundable.</p>
+    </div></div>
+  </div>
+
+  <!-- 5 LANDING PAGE -->
+  <div class="acc reveal">
+    <div class="acc-head">
+      <div class="acc-num">5</div>
+      <div class="acc-title">Landing Page Preview</div>
+      <div class="acc-tag">Live</div>
+      <div class="acc-arrow">&#9662;</div>
+    </div>
+    <div class="acc-body"><div class="acc-body-inner">
+      <p>A full Funded Founder sales page, built in Astra's navy and gold brand. It walks a cold visitor from the credit-and-funding problem, through the three-step system, into the offer stack, and ends on an application instead of a hard checkout, so you only get on calls with qualified people.</p>
+      <p>It is live and ready to view right now.</p>
+      <a class="inline-btn" href="https://andrei170.github.io/astra-aesthetics-landing/">View the live sales page</a>
+    </div></div>
+  </div>
+
+  <!-- 6 VSL -->
+  <div class="acc reveal">
+    <div class="acc-head">
+      <div class="acc-num">6</div>
+      <div class="acc-title">VSL Outline</div>
+      <div class="acc-tag">6 Beats</div>
+      <div class="acc-arrow">&#9662;</div>
+    </div>
+    <div class="acc-body"><div class="acc-body-inner">
+      <ul>
+        <li><strong>Hook:</strong> you keep getting declined, and it is a fundability problem, not an idea problem.</li>
+        <li><strong>Problem:</strong> denied applications, no real business credit, and a personal score that blocks you at the door.</li>
+        <li><strong>Mechanism:</strong> the three steps. Fix and build credit, get lender-ready, secure the funding.</li>
+        <li><strong>Credibility:</strong> Ana's credit-consulting and SBA background, with specific results and numbers to confirm before filming.</li>
+        <li><strong>Offer:</strong> the program stack, walked through piece by piece.</li>
+        <li><strong>CTA:</strong> application-based, with no guarantee. Apply to see if you qualify.</li>
+      </ul>
+    </div></div>
+  </div>
+
+</section>
+
+<section class="section wrap">
+  <div class="eyebrow reveal">How We'd Build It</div>
+  <h2 class="reveal">From scattered to one machine</h2>
+  <p class="lede reveal">Done for you, run by one operator. Here is how it goes from idea to live.</p>
+  <div class="proc-grid">
+    <div class="proc reveal"><div class="pn">STEP 01</div><h3>Pick the lane, build the offer</h3><p>We choose your strongest lane and turn your expertise into one productized program people can actually buy.</p></div>
+    <div class="proc reveal"><div class="pn">STEP 02</div><h3>Build the funnel and tech</h3><p>Sales page, application, VSL, and the email and SMS follow-up. The full system, wired together.</p></div>
+    <div class="proc reveal"><div class="pn">STEP 03</div><h3>Focus the audience</h3><p>We point your scattered following at one clear thing to buy instead of eight competing identities.</p></div>
+    <div class="proc reveal"><div class="pn">STEP 04</div><h3>You consult, we run it</h3><p>You do the work you are great at. We run the machine behind it, start to finish.</p></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="cta-final reveal">
+    <h2>Ready to build this <span class="gold-text">for real?</span></h2>
+    <p>Everything above was built specifically for you, Ana. Imagine what we'd do focusing your whole audience on one offer.</p>
+    <a class="big-btn" href="https://calendly.com/ag-copy/call-with-andrei">Book a call with Andrei</a>
+  </div>
+</section>
+
+<footer>
+  <div class="logo"><span class="ag gold-text">AG</span><span class="cons">CONSULTING</span></div>
+  <div>Built exclusively for Ana Michelle and Astra. One operator, done for you.</div>
+</footer>
+
+<script>
+  // Accordion
+  document.querySelectorAll('.acc-head').forEach(function(head){
+    head.addEventListener('click', function(){
+      var acc = head.parentElement;
+      var body = acc.querySelector('.acc-body');
+      var open = acc.classList.contains('open');
+      if (open) {
+        body.style.maxHeight = null;
+        acc.classList.remove('open');
+      } else {
+        acc.classList.add('open');
+        body.style.maxHeight = body.scrollHeight + 'px';
+      }
+    });
+  });
+
+  // Scroll reveal
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.14 });
+  document.querySelectorAll('.reveal').forEach(function(el){ obs.observe(el); });
+
+  // Count-up
+  function runCount(el){
+    var target = parseInt(el.getAttribute('data-count'), 10);
+    var suffix = el.getAttribute('data-suffix') || '';
+    var dur = 1100, start = null;
+    function step(ts){
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      el.textContent = Math.floor(p * target) + (p >= 1 ? suffix : '');
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var countObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) { runCount(e.target); countObs.unobserve(e.target); }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('[data-count]').forEach(function(el){ countObs.observe(el); });
+</script>
+
+</body>
+</html>
