@@ -130,11 +130,51 @@
   .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.7s ease, transform 0.7s ease; }
   .reveal.in { opacity: 1; transform: none; }
 
+  /* SPOTLIGHT */
+  .spotlight-wrap { padding: 40px 0 14px; }
+  .spotlight {
+    position: relative;
+    border-radius: 24px;
+    padding: 40px 34px 36px;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(201,151,58,0.18), transparent 60%),
+      var(--surface);
+    border: 1px solid rgba(201,151,58,0.5);
+    box-shadow: 0 0 0 1px rgba(201,151,58,0.18), 0 24px 70px rgba(201,151,58,0.16), 0 18px 50px rgba(0,0,0,0.5);
+  }
+  .spot-top { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+  .spot-eyebrow { font-size: 0.76rem; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold-flat); }
+  .live-badge { display: inline-flex; align-items: center; gap: 7px; font-size: 0.68rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: #7CF2A8; border: 1px solid rgba(52,211,124,0.45); background: rgba(52,211,124,0.08); padding: 5px 12px; border-radius: 40px; }
+  .live-dot { width: 9px; height: 9px; border-radius: 50%; background: #34D37C; box-shadow: 0 0 0 0 rgba(52,211,124,0.7); animation: livePulse 1.8s infinite; }
+  @keyframes livePulse {
+    0% { box-shadow: 0 0 0 0 rgba(52,211,124,0.6); }
+    70% { box-shadow: 0 0 0 9px rgba(52,211,124,0); }
+    100% { box-shadow: 0 0 0 0 rgba(52,211,124,0); }
+  }
+  .spotlight h2 { font-size: clamp(1.6rem, 4.6vw, 2.5rem); font-weight: 800; letter-spacing: -0.5px; line-height: 1.12; margin-bottom: 12px; }
+  .spotlight .spot-sub { color: var(--muted); max-width: 640px; margin-bottom: 26px; font-size: 1.05rem; }
+
+  .browser-frame { border-radius: 14px; overflow: hidden; border: 1px solid var(--border); background: var(--surface-2); box-shadow: 0 18px 50px rgba(0,0,0,0.45); }
+  .browser-bar { display: flex; align-items: center; gap: 14px; padding: 11px 16px; background: rgba(255,255,255,0.05); border-bottom: 1px solid var(--border); }
+  .browser-dots { display: flex; gap: 7px; flex-shrink: 0; }
+  .browser-dots span { width: 12px; height: 12px; border-radius: 50%; display: block; }
+  .browser-dots span:nth-child(1) { background: #FF5F57; }
+  .browser-dots span:nth-child(2) { background: #FEBC2E; }
+  .browser-dots span:nth-child(3) { background: #28C840; }
+  .browser-url { flex: 1; font-size: 0.82rem; color: var(--muted); background: rgba(0,0,0,0.35); border: 1px solid var(--border); border-radius: 30px; padding: 7px 16px; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .browser-frame iframe { display: block; }
+
+  .spot-cta { display: inline-block; margin-top: 26px; font-weight: 800; font-size: 1.05rem; color: var(--black); background: linear-gradient(120deg, var(--gold-a), var(--gold-b)); padding: 16px 38px; border-radius: 50px; text-decoration: none; box-shadow: 0 14px 40px rgba(201,151,58,0.3); transition: transform 0.2s ease; }
+  .spot-cta:hover { transform: translateY(-2px); }
+
   @media (max-width: 560px) {
     .stats { grid-template-columns: 1fr; }
     .acc-head { padding: 18px 16px; gap: 12px; }
     .acc-tag { display: none; }
     .acc-body-inner { padding: 4px 16px 22px; }
+    .spotlight { padding: 30px 18px 28px; }
+    .browser-frame iframe { height: 360px !important; }
+    .browser-url { font-size: 0.7rem; }
   }
 </style>
 </head>
@@ -159,6 +199,25 @@
     <p class="sub reveal">A complete high-ticket offer and marketing package created specifically for your business. Everything below was researched, written, and built for you.</p>
   </div>
 </header>
+
+<section class="wrap spotlight-wrap">
+  <div class="spotlight reveal">
+    <div class="spot-top">
+      <span class="spot-eyebrow">The Centerpiece</span>
+      <span class="live-badge"><span class="live-dot"></span>Live</span>
+    </div>
+    <h2>I built you a live sales page for <span class="gold-text">The Funded Founder</span>.</h2>
+    <p class="spot-sub">Your new offer, fully designed and live right now. This is the actual page.</p>
+    <div class="browser-frame">
+      <div class="browser-bar">
+        <div class="browser-dots"><span></span><span></span><span></span></div>
+        <div class="browser-url">andrei170.github.io/astra-aesthetics-landing</div>
+      </div>
+      <iframe src="https://andrei170.github.io/astra-aesthetics-landing/" loading="lazy" title="Live sales page preview" style="width:100%;height:520px;border:0;background:#fff;"></iframe>
+    </div>
+    <a class="spot-cta" href="https://andrei170.github.io/astra-aesthetics-landing/" target="_blank" rel="noopener">Open the full sales page</a>
+  </div>
+</section>
 
 <section class="wrap">
   <div class="stats">
